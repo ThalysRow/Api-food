@@ -1,6 +1,7 @@
 package com.api_food.Algaworks_Food.domain.model;
 
 import com.api_food.Algaworks_Food.domain.enums.OrderStatus;
+import com.api_food.Algaworks_Food.domain.event.OrderConfirmedEvent;
 import com.api_food.Algaworks_Food.domain.exception.custom.BusinessException;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -91,6 +92,8 @@ public class OrderModel extends AbstractAggregateRoot<OrderModel> {
 
         setStatus(OrderStatus.CONFIRMED);
         setDateConfirmed(OffsetDateTime.now());
+
+        registerEvent(new OrderConfirmedEvent(this));
     }
 
     public void deliver(){

@@ -1,6 +1,7 @@
 package com.api_food.Algaworks_Food.domain.service;
 
 import com.api_food.Algaworks_Food.domain.model.OrderModel;
+import com.api_food.Algaworks_Food.domain.repository.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -10,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class OrderFlowService {
 
     private final OrderService orderService;
-    private final EmailSendService emailSendService;
+    private final OrderRepository orderRepository;
 
     @Transactional
     public void confirmOrder(int orderId){
@@ -18,13 +19,7 @@ public class OrderFlowService {
 
         order.confirm();
 
-//        var email = EmailSendService.EmailMessage.builder()
-//                        .subject(order.getRestaurant().getName() + " Order number: " + orderId)
-//                        .body("Order-confirmed.html")
-//                        .model("orders", order)
-//                        .recipient(order.getUser().getEmail()).build();
-//
-//        emailSendService.send(email);
+        orderRepository.save(order);
 
     }
 
