@@ -34,5 +34,7 @@ public class OrderFlowService {
         OrderModel order = orderService.returnOrderModel(orderId);
 
         order.cancel();
+
+        orderRepository.save(order);
     }
 }
