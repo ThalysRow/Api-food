@@ -13,7 +13,7 @@ public class Formatter {
         }
 
         String format1 = string.trim();
-        String[] format2 = format1.split(" ");
+        String[] format2 = format1.split("\\s+");
 
         for (int i = 0; i < format2.length; i++) {
             String text = format2[i];

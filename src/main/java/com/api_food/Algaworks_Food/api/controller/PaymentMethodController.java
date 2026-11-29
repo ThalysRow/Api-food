@@ -5,10 +5,13 @@ import com.api_food.Algaworks_Food.api.dto.output.PaymentMethodOutput;
 import com.api_food.Algaworks_Food.domain.service.PaymentMethodService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 @RestController
 @RequestMapping("/paymentMethod")
@@ -24,14 +27,21 @@ public class PaymentMethodController {
     }
 
     @GetMapping("/all")
-    @ResponseStatus(HttpStatus.OK)
-    public List<PaymentMethodOutput> listAllPaymentMethods(){
-        return paymentMethodService.listAllPaymentMethod();
+    public ResponseEntity<List<PaymentMethodOutput>> listAllPaymentMethods(){
+        List<PaymentMethodOutput> methods = paymentMethodService.listAllPaymentMethod();
+
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.maxAge(10, TimeUnit.MINUTES).cachePublic())
+                .body(methods);
     }
+
     @GetMapping("/{id}")
-    @ResponseStatus(HttpStatus.OK)
-    public PaymentMethodOutput findPaymentMethod(@PathVariable int id){
-        return paymentMethodService.findPaymentMethodById(id);
+    public ResponseEntity<PaymentMethodOutput> findPaymentMethod(@PathVariable int id){
+        PaymentMethodOutput paymentMethod = paymentMethodService.findPaymentMethodById(id);
+
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.maxAge(10, TimeUnit.MINUTES).cachePublic())
+                .body(paymentMethod);
     }
 
     @PutMapping("/{id}")

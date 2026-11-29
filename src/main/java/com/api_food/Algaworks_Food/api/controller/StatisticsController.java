@@ -5,13 +5,11 @@ import com.api_food.Algaworks_Food.domain.filter.DailySalesFilter;
 import com.api_food.Algaworks_Food.domain.service.SaleReportService;
 import com.api_food.Algaworks_Food.infra.service.query.SalesQueryService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 @RestController
 @RequestMapping("/statistics")
@@ -21,11 +19,14 @@ public class StatisticsController {
     private final SaleReportService saleReportService;
 
     @GetMapping(path = "/daily-sales", produces = MediaType.APPLICATION_JSON_VALUE)
-    @ResponseStatus(HttpStatus.OK)
-    public List<DailySalesOutput> searchDailySales(DailySalesFilter filter,
+    public ResponseEntity<List<DailySalesOutput>>searchDailySales(DailySalesFilter filter,
                                                    @RequestParam (required = false, defaultValue = "+00:00")
                                                    String timeZone){
-        return salesQueryService.searchDailySales(filter, timeZone);
+        List<DailySalesOutput> sales = salesQueryService.searchDailySales(filter, timeZone);
+
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.maxAge(5, TimeUnit.MINUTES).cachePrivate())
+                .body(sales);
     }
 
     @GetMapping(path = "/daily-sales", produces = MediaType.APPLICATION_PDF_VALUE)

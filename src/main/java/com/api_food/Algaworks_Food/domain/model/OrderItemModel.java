@@ -22,7 +22,7 @@ public class OrderItemModel {
     private int id;
 
     @Column(nullable = false, name = "quantity")
-    private BigDecimal quantity;
+    private Integer quantity;
 
     @Column(nullable = false, name = "unit_price")
     private BigDecimal unitPrice;
@@ -41,18 +41,7 @@ public class OrderItemModel {
     @JoinColumn(nullable = false, name = "product_id")
     private ProductModel product;
 
-    public void calcPriceTotal(){
-        BigDecimal unitPrice = this.getUnitPrice();
-        BigDecimal quantity = this.getQuantity();
-
-        if(unitPrice == null) {
-            unitPrice = BigDecimal.ZERO;
-        }
-
-        if(quantity == null) {
-            quantity = BigDecimal.ZERO;
-        }
-
-        this.setTotalPrice(unitPrice.multiply(quantity));
+    public void calcPriceTotal() {
+        this.totalPrice = this.unitPrice.multiply(BigDecimal.valueOf(this.quantity));
     }
 }

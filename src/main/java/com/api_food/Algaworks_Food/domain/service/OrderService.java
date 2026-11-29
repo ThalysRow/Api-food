@@ -69,7 +69,7 @@ public class OrderService {
                ProductModel product = productsMap.get(itemInput.getId());
                 OrderItemModel orderItem = new OrderItemModel();
                 orderItem.setProduct(product);
-                orderItem.setQuantity(itemInput.getQuantity());
+                orderItem.setQuantity(itemInput.getQuantity().intValueExact());
                 orderItem.setUnitPrice(product.getPrice());
                 orderItem.setObservations(Formatter.string(itemInput.getObservations()));
 

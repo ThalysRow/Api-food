@@ -2,6 +2,8 @@ package com.api_food.Algaworks_Food.api.dto.output;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import jakarta.validation.constraints.Digits;
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
@@ -32,6 +34,8 @@ public class ProductInOrderOutput {
 
     @NotNull(message = "The quantity field is required")
     @Positive(message = "The quantity field must be a positive number")
+    @Digits(integer = 10, fraction = 0, message = "Use a whole number for quantity")
+    @Max(value = Integer.MAX_VALUE, message = "The quantity is too large")
     private BigDecimal quantity;
 
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)

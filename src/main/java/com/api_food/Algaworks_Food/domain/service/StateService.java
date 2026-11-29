@@ -10,6 +10,8 @@ import com.api_food.Algaworks_Food.domain.model.StateModel;
 import com.api_food.Algaworks_Food.domain.repository.StateRepository;
 import com.api_food.Algaworks_Food.utils.Formatter;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,6 +25,7 @@ public class StateService {
     private final StateMapper stateMapper;
 
     @Transactional
+    @CacheEvict(value = "states", allEntries = true)
     public StateOutput createNewState(StateInput input){
 
         String name = Formatter.string(input.getName());
@@ -37,6 +40,7 @@ public class StateService {
     }
 
     @Transactional
+    @CacheEvict(value = "states", allEntries = true)
     public void delState(int id){
         StateModel stateFound = this.returnStateModel(id);
 
@@ -46,11 +50,13 @@ public class StateService {
         stateRepository.deleteById(stateFound.getId());
     }
 
+    @Cacheable("states")
     public List<StateOutput> listStates(){
         return stateRepository.findAll().stream().map(stateMapper::toOutput).toList();
     }
 
     @Transactional
+    @CacheEvict(value = "states", allEntries = true)
     public StateOutput updateState(int id, StateInput input){
         StateModel foundState = this.returnStateModel(id);
 

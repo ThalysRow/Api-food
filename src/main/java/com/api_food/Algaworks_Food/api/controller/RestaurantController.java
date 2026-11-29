@@ -7,7 +7,9 @@ import com.api_food.Algaworks_Food.api.dto.output.UserOutput;
 import com.api_food.Algaworks_Food.domain.service.RestaurantService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -26,9 +28,10 @@ public class RestaurantController {
     }
 
     @GetMapping("/{id}")
-    @ResponseStatus(HttpStatus.OK)
-    public RestaurantOutput findRestaurant(@PathVariable UUID id){
-        return restaurantService.findRestaurantById(id);
+    public ResponseEntity<RestaurantOutput> findRestaurant(@PathVariable UUID id){
+        RestaurantOutput restaurant = restaurantService.findRestaurantById(id);
+
+        return ResponseEntity.ok().cacheControl(CacheControl.noCache()).body(restaurant);
     }
 
     @GetMapping("/all")
