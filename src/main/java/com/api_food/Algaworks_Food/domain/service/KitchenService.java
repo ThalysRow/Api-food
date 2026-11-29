@@ -11,6 +11,7 @@ import com.api_food.Algaworks_Food.domain.model.KitchenModel;
 import com.api_food.Algaworks_Food.domain.repository.KitchenRepository;
 import com.api_food.Algaworks_Food.utils.Formatter;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,6 +30,7 @@ public class KitchenService {
     }
 
     @Transactional
+    @CacheEvict(cacheNames = "kitchens", allEntries = true)
     public KitchenOutput addKitchen(KitchenInput input){
 
         String name = Formatter.string(input.getName());
@@ -49,6 +51,7 @@ public class KitchenService {
     }
 
     @Transactional
+    @CacheEvict(cacheNames = "kitchens", allEntries = true)
     public void deleteKitchen(UUID id){
 
         KitchenModel kitchen = this.returnKitchenModel(id);
@@ -61,6 +64,7 @@ public class KitchenService {
     }
 
     @Transactional
+    @CacheEvict(cacheNames = "kitchens", allEntries = true)
     public KitchenOutput updateKitchen(UUID id, KitchenInput input){
 
         input.setName(Formatter.string(input.getName()));

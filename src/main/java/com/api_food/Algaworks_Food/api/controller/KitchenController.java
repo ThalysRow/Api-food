@@ -6,6 +6,7 @@ import com.api_food.Algaworks_Food.api.dto.output.PageResponseOutput;
 import com.api_food.Algaworks_Food.domain.service.KitchenService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
@@ -33,6 +34,7 @@ public class KitchenController {
 
     @GetMapping("/all")
     @ResponseStatus(HttpStatus.OK)
+    @Cacheable("kitchens")
     public PageResponseOutput<KitchenOutput> listKitchens(@PageableDefault(size = 10) Pageable pageable){
         return kitchenService.listKitchens(pageable);
     }
