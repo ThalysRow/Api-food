@@ -1,5 +1,6 @@
 package com.api_food.Algaworks_Food.domain.model;
 
+import com.api_food.Algaworks_Food.domain.exception.custom.RestaurantClosedException;
 import com.api_food.Algaworks_Food.utils.Formatter;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
@@ -114,5 +115,11 @@ public class RestaurantModel {
 
     public boolean acceptsPaymentMethod(PaymentMethodModel paymentMethod){
         return getPaymentMethods().contains(paymentMethod);
+    }
+
+    public void openAndActivated(){
+        if (!this.getOpen() || !this.getActive()){
+            throw new RestaurantClosedException(this.getName());
+        }
     }
 }

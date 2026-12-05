@@ -100,7 +100,17 @@ public class ProductService {
                 }
             }
 
+            List<String> inactiveProducts = products.stream()
+                    .filter(product -> !product.getActive())
+                    .map(ProductModel::getName).toList();
+
+            if (!inactiveProducts.isEmpty()){
+                throw new BusinessException(String.format("The following products are not available: %s",
+                       String.join(", ", inactiveProducts)));
+            }
+
             return products;
+
     }
 
 

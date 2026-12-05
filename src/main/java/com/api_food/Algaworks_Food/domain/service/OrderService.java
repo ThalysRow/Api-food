@@ -46,6 +46,9 @@ public class OrderService {
         int cityId = input.getDeliveryAddress().getCity().getId();
 
         RestaurantModel restaurant = restaurantService.verifyFieldRestaurant(restaurantId);
+
+        restaurant.openAndActivated();
+
         UserModel user = userService.verifyUserField(userId);
         PaymentMethodModel paymentMethod = restaurantService.verifyPaymentField(restaurantId, paymentMethodId);
         CityModel city = cityService.verifyCityField(cityId);
