@@ -18,44 +18,34 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
 public class GroupService {
     private final GroupRepository groupRepository;
     private final GroupMapper groupMapper;
-    private final Formatter stringFormatter;
     private final PermissionMapper permissionMapper;
     private final PermissionService permissionService;
 
-
-    private void verifyGroupName(String name){
-        Optional<GroupModel> findGroup = groupRepository.findGroupByName(name);
-        if (findGroup.isPresent()){
-            throw new GroupNameAlreadyExistsException(name);
-        }
-    }
-
     @Transactional
-    public GroupOutput addGroup(GroupInput data){
+    public GroupOutput newGroup(GroupInput data){
 
-        String name = Formatter.string(data.getName());
+        GroupModel newGroup = GroupModel.addGroup(Formatter.string(data.getName()));
 
-        GroupModel newGroup = GroupModel.addGroup(name);
-
+        if(groupRepository.existsByName(newGroup.getName())){
+            throw new GroupNameAlreadyExistsException(newGroup.getName());
+        }
         groupRepository.saveAndFlush(newGroup);
-
         return groupMapper.toOutput(newGroup);
 
     }
 
     public GroupOutput findGroupById(int id){
-        GroupModel group = groupRepository.findById(id)
-                .orElseThrow(()-> new GroupNotFoundException(id));
+       GroupModel group = groupRepository.findById(id)
+               .orElseThrow(()-> new GroupNotFoundException(id));
 
-        return groupMapper.toOutput(group);
-    }
+      return groupMapper.toOutput(group);
+   }
 
     public List<GroupOutput> listAllGroups(){
         return groupRepository.findAll().stream().map(groupMapper::toOutput).toList();
@@ -67,12 +57,12 @@ public class GroupService {
 
         String name = Formatter.string(data.getName());
 
-        this.verifyGroupName(name);
+        if (groupRepository.existsByNameAndIdNot(name, group.getId())){
+            throw new GroupNameAlreadyExistsException(name);
+        }
 
         group.setName(name);
-
        groupRepository.saveAndFlush(group);
-
        return groupMapper.toOutput(group);
     }
 

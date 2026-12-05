@@ -20,7 +20,7 @@ public class GroupController {
     @PostMapping("/new")
     @ResponseStatus(HttpStatus.CREATED)
     public GroupOutput addGroup(@Valid @RequestBody GroupInput input){
-        return groupService.addGroup(input);
+        return groupService.newGroup(input);
     }
 
     @GetMapping("/{id}")
