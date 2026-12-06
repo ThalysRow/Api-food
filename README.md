@@ -232,9 +232,9 @@ Base URL: `http://localhost:8080`
     "neighborhood": "Bela Vista",
     "city": { "id": 1 }
   },
-  "itens": [
+  "items": [
     {
-      "id": 1,
+      "productId": 1,
       "quantity": 2,
       "observations": "No onions"
     }
@@ -455,7 +455,7 @@ curl -X PUT http://localhost:8080/restaurants/{restaurantId}/products/{productId
 
 ## ⚙️ Environment & Email Modes
 
-Copy `.env.exemple` to `.env` in the project root and fill in the variables:
+Copy `.env.example` to `.env` in the project root and fill in the variables:
 
 | Variable | Category | Description |
 | :--- | :---: | :--- |
@@ -491,7 +491,7 @@ git clone https://github.com/ThalysRow/Api-food.git
 cd Api-food
 
 # 2. Configure environment variables
-cp .env.exemple .env
+cp .env.example .env
 # Edit .env with your database, Backblaze B2, and email settings
 
 # 3. Start PostgreSQL 17.5 via Docker Compose

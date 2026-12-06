@@ -43,9 +43,9 @@ public class ProductService {
         return productMapper.toOutput(product);
     }
 
-    public List<ProductOutput> listProductsInRestaurant(UUID id, Boolean listDesableProducts) {
+    public List<ProductOutput> listProductsInRestaurant(UUID id, Boolean listDisabledProducts) {
         RestaurantModel restaurant = restaurantService.returnRestaurantModel(id);
-        if (listDesableProducts == null || listDesableProducts) {
+        if (listDisabledProducts == null || listDisabledProducts) {
             return restaurant.getProducts().stream().map(productMapper::toOutput).toList();
         }
         return productRepository.findActiveProducts(restaurant).stream().map(productMapper::toOutput).toList();
@@ -71,19 +71,19 @@ public class ProductService {
 
         RestaurantModel restaurant = restaurantService.returnRestaurantModel(restaurantId);
 
-        ProductModel findedProduct = restaurant.getProducts()
+        ProductModel foundProduct = restaurant.getProducts()
                 .stream().filter(product -> product.getId() == productId)
                 .findFirst()
                 .orElseThrow(()-> new ProductNotFoundInRestaurantException(productId, restaurant.getName()));
 
-        findedProduct.setName(name);
-        findedProduct.setDescription(description);
-        findedProduct.setPrice(input.getPrice());
-        findedProduct.setActive(input.getActive());
+        foundProduct.setName(name);
+        foundProduct.setDescription(description);
+        foundProduct.setPrice(input.getPrice());
+        foundProduct.setActive(input.getActive());
 
-        productRepository.saveAndFlush(findedProduct);
+        productRepository.saveAndFlush(foundProduct);
 
-        return productMapper.toOutput(findedProduct);
+        return productMapper.toOutput(foundProduct);
     }
 
 
