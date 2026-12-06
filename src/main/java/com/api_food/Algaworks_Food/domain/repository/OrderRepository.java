@@ -24,6 +24,6 @@ public interface OrderRepository extends JpaRepository<OrderModel, Integer>,
 
     @Override
     @EntityGraph(attributePaths = {"user", "restaurant", "restaurant.kitchen", "paymentMethod",
-            "deliveryAddress.city.state", "itens", "itens.product"})
+            "deliveryAddress.city.state", "items", "items.product"})
     Optional<OrderModel> findById(Integer id);
 }

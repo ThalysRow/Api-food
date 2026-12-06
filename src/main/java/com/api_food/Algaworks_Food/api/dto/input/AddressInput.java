@@ -1,6 +1,5 @@
 package com.api_food.Algaworks_Food.api.dto.input;
 
-import com.api_food.Algaworks_Food.api.dto.output.CityOutput;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -19,9 +18,9 @@ public class AddressInput {
     @NotBlank(message = "Number is required")
     private String number;
     private String complement;
-    @NotBlank(message = "Neighbordhood is required")
+    @NotBlank(message = "Neighborhood is required")
     private String neighborhood;
     @Valid
     @NotNull(message = "City is required")
-    private CityOutput city;
+    private CityIdInput city;
 }

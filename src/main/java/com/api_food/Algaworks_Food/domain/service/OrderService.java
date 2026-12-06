@@ -2,6 +2,7 @@ package com.api_food.Algaworks_Food.domain.service;
 
 import com.api_food.Algaworks_Food.api.dto.input.OrderFilterInput;
 import com.api_food.Algaworks_Food.api.dto.input.OrderInput;
+import com.api_food.Algaworks_Food.api.dto.input.OrderItemInput;
 import com.api_food.Algaworks_Food.api.dto.output.*;
 import com.api_food.Algaworks_Food.domain.enums.OrderStatus;
 import com.api_food.Algaworks_Food.domain.exception.custom.OrderNotFoundException;
@@ -54,7 +55,7 @@ public class OrderService {
         CityModel city = cityService.verifyCityField(cityId);
 
 
-        List<Integer> productsId = input.getItens().stream().map(ProductInOrderOutput::getId).toList();
+        List<Integer> productsId = input.getItems().stream().map(OrderItemInput::getProductId).toList();
 
         List<ProductModel> productsFound = productService.returnProductModels(restaurantId, productsId);
 
@@ -63,26 +64,26 @@ public class OrderService {
 
         BigDecimal deliveryFee = restaurant.getDeliveryFee();
 
-        List<OrderItemModel> orderItens = new ArrayList<>();
+        List<OrderItemModel> orderItems = new ArrayList<>();
 
         OrderModel addOrder =  orderMapper.toModel(input);
 
-       for (ProductInOrderOutput itemInput : input.getItens()){
+       for (OrderItemInput itemInput : input.getItems()){
 
-               ProductModel product = productsMap.get(itemInput.getId());
+               ProductModel product = productsMap.get(itemInput.getProductId());
                 OrderItemModel orderItem = new OrderItemModel();
                 orderItem.setProduct(product);
                 orderItem.setQuantity(itemInput.getQuantity().intValueExact());
                 orderItem.setUnitPrice(product.getPrice());
                 orderItem.setObservations(Formatter.string(itemInput.getObservations()));
 
-                orderItens.add(orderItem);
+                orderItems.add(orderItem);
 
         }
 
         addOrder.setDeliveryFee(deliveryFee);
 
-        addOrder.setItens(orderItens);
+        addOrder.setItems(orderItems);
 
         addOrder.calcTotalValue();
 

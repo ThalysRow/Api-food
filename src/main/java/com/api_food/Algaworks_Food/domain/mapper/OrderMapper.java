@@ -14,7 +14,11 @@ import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface OrderMapper {
-    @Mapping(target = "itens", source = "itens")
+    @Mapping(target = "items", ignore = true)
+    @Mapping(target = "restaurant", ignore = true)
+    @Mapping(target = "user", ignore = true)
+    @Mapping(target = "paymentMethod", ignore = true)
+    @Mapping(target = "deliveryAddress.city", ignore = true)
     OrderModel toModel(OrderInput input);
 
     @Mapping(target = "dateCancelled", source = "dateCancelled")
@@ -22,11 +26,11 @@ public interface OrderMapper {
 
     OrderResumeOutput toResumeOutput(OrderModel orderModel);
 
-    @Mapping(target = "itens", source = "itens")
+    @Mapping(target = "items", source = "items")
     OrderOutput toOutput(OrderModel orderModel);
 
     @Named("mapOrderItems")
-    List<ProductInOrderOutput> mapOrderItems(List<OrderItemModel> itens);
+    List<ProductInOrderOutput> mapOrderItems(List<OrderItemModel> items);
 
     @Mapping(target = "id", source = "product.id")
     @Mapping(target = "name", source = "product.name")

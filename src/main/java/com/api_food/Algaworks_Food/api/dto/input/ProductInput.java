@@ -13,7 +13,6 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 @NoArgsConstructor
 public class ProductInput {
-    private int id;
     @NotBlank(message = "The field name is required")
     private String name;
     @NotBlank(message = "The field description is required")

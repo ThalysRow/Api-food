@@ -31,5 +31,5 @@ public class OrderOutput {
     private UserOutput user;
     private PaymentMethodOutput paymentMethod;
     private AddressOutput deliveryAddress;
-    private List<ProductInOrderOutput> itens;
+    private List<ProductInOrderOutput> items;
 }

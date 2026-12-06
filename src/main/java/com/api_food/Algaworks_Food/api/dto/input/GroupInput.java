@@ -10,7 +10,6 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class GroupInput {
-    private int id;
     @NotBlank(message = "The group name is required.")
     private String name;
 }

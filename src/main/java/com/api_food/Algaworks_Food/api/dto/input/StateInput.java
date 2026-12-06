@@ -9,7 +9,6 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class StateInput {
-    private int id;
     @NotBlank(message = "state name is required")
     private String name;
 }

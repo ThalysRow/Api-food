@@ -71,12 +71,12 @@ public class OrderModel extends AbstractAggregateRoot<OrderModel> {
     private OffsetDateTime dateDelivered;
 
     @OneToMany(mappedBy = "order", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-    private List<OrderItemModel> itens;
+    private List<OrderItemModel> items;
 
     public void calcTotalValue(){
-        getItens().forEach(OrderItemModel::calcPriceTotal);
+        getItems().forEach(OrderItemModel::calcPriceTotal);
 
-        this.subtotal = getItens().stream()
+        this.subtotal = getItems().stream()
                 .map(OrderItemModel::getTotalPrice)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
@@ -122,10 +122,10 @@ public class OrderModel extends AbstractAggregateRoot<OrderModel> {
         registerEvent(new OrderCanceledEvent(this));
     }
 
-    public void setItens(List<OrderItemModel> itens){
-        this.itens = itens;
-        if (this.itens != null){
-            this.itens.forEach(item -> item.setOrder(this));
+    public void setItems(List<OrderItemModel> items){
+        this.items = items;
+        if (this.items != null){
+            this.items.forEach(item -> item.setOrder(this));
         }
     }
 }

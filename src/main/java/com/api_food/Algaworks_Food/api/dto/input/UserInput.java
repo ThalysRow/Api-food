@@ -9,13 +9,10 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.UUID;
-
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 public class UserInput {
-    private UUID id;
     @NotBlank(message = "The name field is required.")
     private String name;
     @Email(message = "The email field must receive a valid email")

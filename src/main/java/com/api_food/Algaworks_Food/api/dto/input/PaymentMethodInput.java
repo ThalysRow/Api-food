@@ -9,7 +9,6 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class PaymentMethodInput {
-    private int id;
     @NotBlank(message = "Payment method name is required")
     private String name;
 }
