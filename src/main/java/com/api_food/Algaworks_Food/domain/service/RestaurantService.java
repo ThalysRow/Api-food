@@ -85,7 +85,14 @@ public class RestaurantService {
 
         @Transactional
         public void deleteRestaurant(UUID id){
-        restaurantRepository.deleteById(this.returnRestaurantModel(id).getId());
+            RestaurantModel restaurant = this.returnRestaurantModel(id);
+
+            if (restaurantRepository.hasProducts(id) || restaurantRepository.hasOrders(id)
+                    || restaurantRepository.hasResponsibleUsers(id)){
+                throw new EntityInUseException("restaurant", restaurant.getId(), "products, orders or responsible users");
+            }
+
+            restaurantRepository.deleteById(restaurant.getId());
         }
 
         @Transactional

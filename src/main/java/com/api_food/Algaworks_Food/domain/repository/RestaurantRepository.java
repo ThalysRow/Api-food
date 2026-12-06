@@ -14,12 +14,21 @@ public interface RestaurantRepository extends JpaRepository<RestaurantModel, UUI
 
 
     @Modifying
-    @Query("update RestaurantModel r set r.active = true where r.id in: ids")
+    @Query("update RestaurantModel r set r.active = true where r.id in (:ids)")
     void activateAll(@Param("ids") List<UUID> ids);
 
     @Modifying
-    @Query("update RestaurantModel r set r.active = false where r.id in: ids")
+    @Query("update RestaurantModel r set r.active = false where r.id in (:ids)")
     void deactivateAll(@Param("ids") List<UUID> ids);
+
+    @Query("select count(p) > 0 from ProductModel p where p.restaurant.id = :id")
+    boolean hasProducts(@Param("id") UUID id);
+
+    @Query("select count(o) > 0 from OrderModel o where o.restaurant.id = :id")
+    boolean hasOrders(@Param("id") UUID id);
+
+    @Query("select count(u) > 0 from UserModel u join u.restaurants r where r.id = :id")
+    boolean hasResponsibleUsers(@Param("id") UUID id);
 
     @EntityGraph(attributePaths = {"kitchen", "address", "address.city", "address.city.state"})
     List<RestaurantModel> findAll();
